@@ -6,16 +6,17 @@ export default defineConfig({
   plugins: [
     react(),
     {
-      name: "darxan-pages",
+      name: "root-index",
       closeBundle: async () => {
-        await copyFile("dist/index-react.html", "dist/index.html");
+        await copyFile("dist/app.html", "dist/index.html");
       },
     },
   ],
+  publicDir: "public",
   server: { host: "0.0.0.0" },
   build: {
     rollupOptions: {
-      input: "index-react.html",
+      input: "app.html",
     },
   },
 });
